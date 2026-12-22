@@ -13,3 +13,5 @@
 .knot:not(.loaded){background:url(knot.png) center/contain no-repeat}
 @media(min-width:741px){.knot{width:39vw;top:-.3vw}}
 #school .lesson h2{color:#173dda;font-size:clamp(25px,3vw,60px);letter-spacing:-.06em;line-height:1.08}.lesson{background:#ffdfca}
+
+.brand{letter-spacing:-.065em}.brand span{margin:0}
