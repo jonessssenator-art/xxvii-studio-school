@@ -1,0 +1,82 @@
+#talk{font:580 9.5vw/.99 Onest,Arial,sans-serif;letter-spacing:-.073em;width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left}
+#talk b{font:400 1em/1 Arial;color:#ff5145;transition:transform .5s var(--ease)}
+.school #talk b{color:#889bff}
+#talk:hover b{transform:rotate(45deg)}
+#hint{font-weight:620;letter-spacing:-.05em}
+.courseNav,.line,.ink,.enrol{display:flex;align-items:center;justify-content:space-between}
+.courseNav{position:sticky;top:0;z-index:4;padding:1.2em var(--pad);background:#090918;color:white;font-size:clamp(14px,1.15vw,24px)}
+.courseNav a:hover{text-decoration:underline;text-underline-offset:5px}
+#lesson [id]{scroll-margin-top:78px}
+.line{border-top:1px solid;padding-top:1em;font-size:clamp(15px,1.35vw,25px)}
+#course,#plans{padding-top:5vw}
+#course h2,#plans h2{font-size:clamp(48px,8.6vw,190px);letter-spacing:-.07em;line-height:.96;margin:6vw 0;font-weight:510}
+#course h2 i{font-style:normal;color:var(--blue)}
+.pitch,.offers{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.pitch p,.introPrice{font-size:clamp(19px,2.1vw,38px);max-width:48ch;line-height:1.22;letter-spacing:-.035em;margin-bottom:1em}
+.prints{height:31vw;position:relative;--fan:1}
+.prints img{position:absolute;height:84%;width:46%;top:7%;left:27%;object-fit:cover;box-shadow:0 12px 35px #18101e40}
+.prints img:first-child{transform:translateX(calc(-42% * var(--fan))) rotate(calc(-14deg * var(--fan)));object-position:25% top}
+.prints img:nth-child(2){transform:translateX(calc(42% * var(--fan))) rotate(calc(14deg * var(--fan)))}
+.prints img:last-child{transform:translateY(calc(-6% * var(--fan)))}
+.ink{width:fit-content;padding:1.1em 1.4em;background:var(--blue);color:white;gap:2em;transition:background .3s}
+.ink span{font-size:1.3em}
+.ink:hover{background:#12111c}
+#program{background:#10189b;color:var(--paper)}
+#program h2{margin:5vw 0 7vw}
+#program details{border-color:#ffffff75}
+#program summary{justify-content:flex-start;align-items:baseline;gap:4vw}
+#program summary i{font:italic 430 1.04em/1 Bodoni;width:1.6em}
+#program summary:after{margin-left:auto}
+#program details div{margin:1em 0 0 10%;display:grid;grid-template-columns:1.25fr 1fr;gap:8vw}
+#program .ink,.offers article+article .ink{background:var(--paper);color:var(--blue)}
+#program .ink:hover,.offers article+article .ink:hover{background:#d7e1ff}
+#program .ink{margin-top:3em}
+#plans h2{margin-bottom:3vw}
+.introPrice{font-size:clamp(18px,1.7vw,34px);max-width:54ch}
+.offers{margin:5vw 0;align-items:stretch;gap:0}
+.offers article{background:#eae6df;display:flex;flex-direction:column;padding:3.6vw}
+.offers article+article{background:var(--blue);color:white}
+.offers i{font:italic 430 8vw/1.1 Bodoni;letter-spacing:-.055em;font-variation-settings:'opsz' 86}
+.offers h3{margin:2vw 0 .45em;font-size:clamp(25px,2.8vw,60px);font-weight:520;letter-spacing:-.05em}
+.offers p{line-height:1.37;max-width:36ch;min-height:3em}
+.offers ul{padding:0;list-style:none;margin:2em 0 3em}
+.offers li{border-top:1px solid #0003;padding:.84em 0}
+.offers article+article li{border-color:#fff5}
+.offers strong{margin:auto 0 .5em;font-size:clamp(38px,4vw,85px);letter-spacing:-.055em;font-weight:490}
+.offers .ink{width:100%}
+#plans summary{font-size:clamp(20px,2.15vw,46px);gap:1em}
+#plans p{max-width:55ch}
+.enrol{background:#12111c;color:white;font-size:5vw;letter-spacing:-.055em;padding:4vw var(--pad)}
+#format{overflow-wrap:anywhere}
+@media(max-width:760px){
+.school .contact:before{content:'Тарифы ↓'}
+#talk{font-size:9.2vw}
+.courseNav{font-size:clamp(12px,3.55vw,16px);padding-block:18px}
+#lesson [id]{scroll-margin-top:54px}
+#course,#program,#plans{padding-block:48px}
+.line{font-size:14px;gap:1em}
+#course h2,#plans h2{font-size:11.2vw;margin:38px 0 28px}
+.pitch,.offers,#program details div{grid-template-columns:1fr}
+.prints{height:65vw;margin:6vw 0}
+#program h2{font-size:16vw;margin:42px 0}
+#program details div{gap:0;margin:0}
+#program summary{font-size:20px}
+.offers{margin:38px 0;gap:1em}
+.offers article{padding:28px 6vw}
+.offers i{font-size:19vw}
+.offers h3{margin-top:18px}
+.offers p{min-height:0}
+.offers ul{margin:24px 0}
+.enrol{font-size:9vw;padding-block:36px}
+}
+.offers strong{margin:0 0 .58em}
+.offers .ink{margin-top:auto}
+.quick{display:none}
+#plans h2{font-size:clamp(41px,6.2vw,135px);margin:3vw 0 2vw}
+#plans .offers{margin-top:3vw}
+@media(max-width:760px){
+.quick{display:block;margin:26px 0 38px}
+.quick a{display:flex;justify-content:space-between;font-size:clamp(14px,4vw,19px);border-top:1px solid #0004;padding:1em 0;gap:4px}
+.quick b{font-weight:550;color:var(--blue);white-space:nowrap}
+#plans h2{margin:30px 0 20px}
+}

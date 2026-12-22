@@ -40,19 +40,20 @@ function route(){
  document.title=p?p.name+' | atm.disign':'atm.disign | Студия и школа'
  $('#up').href=p?hash:'#top'
  if(p){
+  if(school)show(false)
   story(p)
   scrollTo({top:0,behavior:'instant'})
   view.tabIndex=-1;view.focus({preventScroll:true})
  }else{
   view.replaceChildren()
-  const studying=['#lesson','#school','#product','#letters','#shape','#program'].includes(hash)
+  const studying=['#course','#solo','#mentor','#plans','#trial','#lesson','#school','#product','#letters','#shape','#program'].includes(hash)
   if(hash!=='#top'&&school!==studying)show(studying)
   fit()
   const target=['#studio','#school'].includes(hash)?topPanel:document.getElementById(hash.slice(1))||topPanel
   if(cards.includes(target)){
    const top=$('.spreads').getBoundingClientRect().top+scrollY+cards.indexOf(target)*target.offsetHeight
    scrollTo({top,behavior:was?'instant':'auto'})
-  }else if(was||hash==='#school'||hash==='#studio'||!hash||!target.offsetWidth||target.getBoundingClientRect().top>innerHeight&&studying)target.scrollIntoView({behavior:'instant'})
+  }else if(was||hash==='#school'||hash==='#studio'||!hash||!target.offsetWidth)target.scrollIntoView({behavior:'instant'})
   if(was&&target.matches('a'))target.focus({preventScroll:true})
  }
  paint()
@@ -146,7 +147,7 @@ document.addEventListener('click',e=>{
  if(b)brief(b.dataset.brief)
 })
 $('#close').onclick=()=>modal.close()
-$('#talk').onclick=()=>school&&!current?location.assign($('.contact').href):brief()
+$('#talk').onclick=()=>{if(school&&!current)$('#plans').scrollIntoView();else brief()}
 $('.contact').onclick=e=>{if(!school){e.preventDefault();brief()}}
 $('form').onsubmit=e=>{
  e.preventDefault()

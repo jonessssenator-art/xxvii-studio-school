@@ -19,15 +19,15 @@ function run(el,explicit=false){
  })
 }
 function show(next,play=true){
- school=next;$('#hint').textContent=school?'Узнать стоимость обучения':'Обсудить проект'
+ school=next;$('#talk span').textContent=school?'Выбрать тариф':'Обсудить проект';$('#hint').textContent=school?'atm.school':'atm.disign'
  document.body.classList.toggle('school',school)
  $('#school').setAttribute('aria-pressed',school);$('#studio').setAttribute('aria-pressed',!school)
  $('#work').hidden=school;$('#lesson').hidden=!school
- $('.base p').innerHTML=school?'Школа вайбкодинга<br>и программирования':'Дизайн и разработка<br>сайтов и приложений'
- $('.down').innerHTML=(school?'Пробный урок':'Смотреть проекты')+' <span>↓</span>'
+ $('.base p').innerHTML=school?'Свой сайт с ИИ за 4 недели<br>Вайбкодинг с нуля':'Дизайн и разработка<br>сайтов и приложений'
+ $('.down').innerHTML=(school?'О курсе':'Смотреть проекты')+' <span>↓</span>'
  $('.down').href=school?'#lesson':'#work'
- $('.contact').textContent=school?'Хочу учиться ↗':'Обсудить проект ↗'
- $('.contact').href='https://t.me/xxviiexe?text='+encodeURIComponent(school?'Привет! Хочу узнать об обучении в atm.disign.':'Привет! Хочу обсудить проект с atm.disign.')
+ $('.contact').textContent=school?'Тарифы ↓':'Обсудить проект ↗'
+ $('.contact').href=school?'#plans':'https://t.me/xxviiexe?text='+encodeURIComponent(school?'Привет! Хочу узнать об обучении в atm.disign.':'Привет! Хочу обсудить проект с atm.disign.')
  split(title,school?'atm.school':'atm.disign')
  fit()
  if(play)run(title)
@@ -49,7 +49,7 @@ $('#gap').oninput=$('#duration').oninput=update
 $('#gap').onchange=$('#duration').onchange=()=>run(sample,true)
 $('#play').onclick=()=>run(sample,true)
 update();split(sample,'disign')
-const initial=()=>show(['#school','#lesson','#product','#letters','#program','#shape'].includes(location.hash))
+const initial=()=>show(['#course','#trial','#solo','#mentor','#plans','#school','#lesson','#product','#letters','#program','#shape'].includes(location.hash))
 initial()
 if(location.hash==='#lesson')$('#lesson').scrollIntoView({behavior:'instant'})
 addEventListener('hashchange',()=>{if(location.hash==='#studio'||location.hash==='#school')initial()})
