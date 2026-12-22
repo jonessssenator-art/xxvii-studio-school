@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>atm.disign / Три направления</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="gallery">
+<header><b>atm.disign</b><a href="atm.pdf" style="border-bottom:1px solid">Открыть PDF</a></header>
+<h1>Три направления</h1>
+<p>Открой обложку, чтобы посмотреть её в движении. Внутри каждого варианта можно переключаться между студией и школой.</p>
+<div id="choices"></div>
+<footer>Какой вариант ближе? Пришли номер и скажи, что хочется сохранить.</footer>
+</main>
+<main id="preview" hidden>
+<section id="scene">
+<div class="light"><img src="metal.jpg" alt=""><div id="shutters"></div></div>
+<header><b>atm.disign</b><nav><button id="studio">Студия</button><button id="school">Школа</button></nav><button id="contact">Обсудить проект</button></header>
+<div id="lux">
+<div class="caption"><small>Независимая студия</small><h1></h1></div>
+</div>
+<div id="swiss">
+<div class="line"><strong></strong><span>01 / 04</span></div>
+<h1></h1>
+<div id="tiles"></div>
+</div>
+<div id="play">
+<h1></h1>
+<div class="sticker"></div>
+<button id="pet" aria-label="Переместить персонажа"><img draggable="false" alt="" src="blue.png"></button>
+</div>
+<div class="base"><p></p><button id="action"></button></div>
+</section>
+<aside><a href="#">Все варианты</a><div id="numbers"></div><span id="direction"></span></aside>
+</main>
+<dialog><button id="close">Закрыть</button><div id="content"></div></dialog>
+<script src="app.js"></script></body></html>
