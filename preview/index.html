@@ -1,13 +1,50 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>atm.disign - студия и школа</title>
-<style>
-@font-face{font-family:m;src:url(../fonts/manrope-latin-800-normal.woff2);font-weight:800}@font-face{font-family:m;src:url(../fonts/manrope-cyrillic-800-normal.woff2);font-weight:800;unicode-range:U+0400-052F}
-*{box-sizing:border-box}body{margin:0;background:#090a10;color:#fffaf0;font:16px Arial,sans-serif;letter-spacing:-.03em}a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}header,nav,.bottom,.row,footer{display:flex;align-items:center;justify-content:space-between}main{min-height: max(650px,100svh);display:flex;flex-direction:column;justify-content:space-between;padding:32px 4vw 4vw;position:relative;isolation:isolate;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;mask-image:linear-gradient(transparent,black 18%,black 64%,transparent 93%)}button{border:0;background:none;color:#b9bbc6;padding:12px 0}button[aria-pressed=true]{color:white}button[aria-pressed=true]:before{content:'';display:inline-block;width:8px;height:8px;background:#ff642a;border-radius:50%;margin-right:8px}nav{gap:30px}header a:last-child,footer a{text-decoration:underline;text-underline-offset:5px}.mark{width:53px;height:36px}h1{font:800 19.7vw/.98 m;letter-spacing:-.061em;margin:0 0 7vh -1vw;white-space:nowrap}h1 span{color:#ff6024}h1 b{display:inline-block;font-weight:inherit;animation:rise .75s cubic-bezier(.16,1,.3,1) both}h1 b:last-child{animation-delay:.11s}@keyframes rise{from{transform:translateY(.45em);opacity:0}}.bottom{align-items:flex-end;gap:24px}.bottom p{font-size:clamp(23px,2.4vw,48px);line-height:1.04;letter-spacing:-.05em;margin:0;max-width:23em;text-wrap:balance}.cta{display:inline-block;background:#ff6124;color:#160b07;padding:18px 30px;border-radius:4px;white-space:nowrap;font-weight:bold;transition:background .22s}.cta:hover{background:#ff9869}section,footer{padding:6vw 4vw}section{background:#f1eee6;color:#11121a}h2{font:800 6vw/1 m;letter-spacing:-.05em;margin:0}section p{font-size:clamp(18px,1.7vw,32px);max-width:34ch;margin:0}.project{display:block;overflow:hidden;margin:4vw 0 2vw}img{width:100%;display:block;transition:transform .7s}.project:hover img{transform:scale(1.035)}footer{background:#500f22;font-size:clamp(21px,3vw,60px)}details{font-size:clamp(20px,2.5vw,45px);padding:26px 0;border-bottom:1px solid #bbb}summary{cursor:pointer}details p{margin:20px 0;max-width:56ch}#course .cta{margin-top:30px}
-@media(max-width:700px){main{padding:20px 5vw 32px;min-height:max(610px,94svh)}header{font-size:14px}nav{gap:14px}.mark{width:37px}.bottom,.row{flex-direction:column;align-items:flex-start;gap:22px}.bottom p{font-size:25px}h1{font-size:31vw;line-height:.88;margin:0 0 5vh -1.5vw}h1 b:last-child{display:block}section,footer{padding:42px 5vw}h2{font-size:11vw}.project{margin:28px 0}.cta{text-align:center;width:100%}footer{font-size:18px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<main><canvas aria-hidden="true"></canvas><header><svg class="mark" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="7"><path d="M4 35 19 5l15 30M23 35 38 5l15 30"/></svg><nav><button aria-pressed="true">Студия</button><button aria-pressed="false">Школа</button></nav><a href="https://t.me/xxviiexe">Telegram</a></header>
-<h1><b>atm<span>.</span></b><b>disign</b></h1>
-<div class="bottom"><p>Проектируем и разрабатываем сайты<br>и веб-приложения для бизнеса.</p><a class="cta" href="#work">Смотреть проект</a></div></main>
-<section id="work"><div class="row"><h2>POUND4PADEL</h2><p>Сайт падел-клуба в Махачкале с выбором тренировок и бронированием кортов.</p></div><a class="project" href="https://pound-4-padel.ru/"><img src="../club.jpg" alt="Открыть сайт POUND4PADEL"></a><a class="cta" href="https://t.me/xxviiexe?text=Хочу%20обсудить%20сайт%20с%20atm.disign">Обсудить свой проект</a></section>
-<section id="course" hidden><h2>Сайт своими руками</h2><details open><summary>От идеи до первого экрана</summary><p>Выберем задачу, составим запрос для ИИ и разберём, из чего состоит получившаяся страница.</p></details><details><summary>Вёрстка и движение</summary><p>Изменим сетку и шрифт в CSS. На JavaScript научим графику реагировать на курсор.</p></details><details><summary>Запуск</summary><p>Проверим сайт на телефоне, исправим ошибки и опубликуем на GitHub Pages.</p></details><a class="cta" href="https://t.me/xxviiexe?text=Хочу%20узнать%20стоимость%20обучения%20в%20atm.disign">Узнать цену и записаться</a></section>
-<footer>atm.disign<a href="https://t.me/xxviiexe">@xxviiexe</a></footer>
-<script src="motion.js"></script></html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>atm.disign - студия сайтов и школа вайбкодинга</title>
+<meta name="description" content="Разрабатываем сайты и веб-приложения для бизнеса. Учим создавать сайты с ИИ и самостоятельно менять код.">
+<link rel="stylesheet" href="design.css">
+</head><body>
+<main>
+<div class="hero" id="top">
+<canvas aria-hidden="true"></canvas>
+<header><a href="#top" aria-label="atm.disign"><svg class="mark" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="7"><path d="M4 35 19 5l15 30M23 35 38 5l15 30"/></svg></a>
+<nav aria-label="Направление"><button aria-pressed="true">Студия</button><button aria-pressed="false">Школа</button></nav>
+<a class="link" href="https://t.me/xxviiexe">Telegram</a></header>
+<h1 aria-label="atm.disign"><b>atm<span>.</span></b><b>disign</b></h1>
+<div class="bottom"><p>Проектируем и разрабатываем сайты<br>и веб-приложения для бизнеса.</p><div class="actions"><a class="link" href="#work">Наш проект</a><button class="cta" data-inquiry>Обсудить проект</button></div></div>
+</div>
+<section id="work">
+<div class="case">
+<div class="row"><h2>POUND4PADEL</h2><a class="link" href="https://pound-4-padel.ru/" target="_blank" rel="noopener">Открыть сайт</a></div>
+<a class="stage" href="https://pound-4-padel.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт POUND4PADEL"><img class="desktop" src="../club.jpg" width="1280" height="800" alt="Главная страница клуба"><img class="phone" src="mobile.jpg" width="585" height="1266" alt="Сайт на телефоне"></a>
+<div class="caption"><strong>Сайт падел-клуба<br>в Махачкале</strong><p>Новичку важно понять правила и выбрать первую тренировку. Опытному игроку - быстро забронировать корт. Поэтому запись доступна сразу, а знакомство с игрой начинается под первым экраном.</p></div>
+</div>
+<div class="offer"><h2>Что запустим?</h2>
+<details open><summary>Лендинг</summary><p>Для запуска продукта, услуги или мероприятия. Соберём аргументы, покажем продукт в действии и приведём посетителя к заявке.</p><button class="link" data-inquiry>Обсудить лендинг</button></details>
+<details><summary>Сайт компании</summary><p>Разложим услуги по задачам клиентов, оформим кейсы и свяжем каждое направление со своей формой обращения.</p><button class="link" data-inquiry>Обсудить сайт</button></details>
+<details><summary>Веб-приложение</summary><p>Разберём рабочий процесс, роли и данные. Начнём с интерактивного прототипа, чтобы проверить ключевые действия до разработки.</p><button class="link" data-inquiry>Обсудить приложение</button></details>
+</div></section>
+<section id="course" hidden>
+<div class="case"><h2>Вайбкодинг<br>на практике</h2>
+<div class="caption"><strong>Попробуйте первый урок</strong><p>Это та же волна, что и на главной. Измените высоту и плотность линий. Смотрите, какие значения меняются в коде, и проверьте результат на первом экране.</p></div>
+<div class="lab"><canvas aria-label="Предпросмотр волны"></canvas><div class="controls">
+<label>Высота волны<input type="range" min="10" max="140" value="100" id="amp"></label>
+<label>Число линий<input type="range" min="8" max="150" value="108" id="lines"></label>
+<pre><code>const amplitude = <output>1.00</output>;
+const lines = <output>108</output>;</code></pre>
+<div class="actions"><a href="#top" class="cta">Посмотреть на сайте</a><button class="link" id="reset">Сбросить</button></div></div></div>
+</div>
+<div class="offer"><h2>Свой сайт с нуля</h2>
+<details open><summary>Задача и запрос для ИИ</summary><p>Выберете идею для сайта и опишете, кто на него придёт и зачем. Составите запрос, получите первый вариант и научитесь править его по частям.</p></details>
+<details><summary>Вёрстка и типографика</summary><p>Разберёте HTML и CSS своего проекта. Настроите шрифт, сетку и переносы, проверите, как сайт выглядит на телефоне.</p></details>
+<details><summary>Анимация и JavaScript</summary><p>Свяжете движение графики с курсором, научитесь работать с событиями и искать причину ошибки в консоли браузера.</p></details>
+<details><summary>Публикация</summary><p>Сохраните проект в GitHub, выложите его на GitHub Pages и проверите ссылку с другого устройства.</p></details>
+</div></section>
+</main>
+<footer><h2>Есть задача?</h2><button class="cta" data-inquiry>Обсудить проект</button><div class="row"><a href="https://t.me/xxviiexe">@xxviiexe</a><button class="link" id="other">Перейти в школу</button><a href="#top">Наверх</a></div></footer>
+<dialog aria-labelledby="heading"><form><div class="row"><h3 id="heading">О проекте</h3><button type="button" aria-label="Закрыть" id="close">×</button></div><label>Что вам нужно?<select><option>Лендинг</option><option>Сайт компании</option><option>Веб-приложение</option><option>Помогите выбрать</option></select></label>
+<label>Пара слов о задаче<textarea maxlength="550" placeholder="Например, нужна запись на занятия в студию танцев"></textarea></label>
+<p>Откроется Telegram с черновиком сообщения. Вы сможете изменить его перед отправкой.</p>
+<button class="cta">Продолжить в Telegram</button></form></dialog>
+<script src="motion.js"></script></body></html>
