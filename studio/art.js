@@ -11,7 +11,7 @@ function activateGallery(){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
   let el=entry.target
   if(entry.isIntersecting)el.classList.add('seen')
-  if(el.contains(film)){
+  if(el.contains(film)&&!document.body.classList.contains('reel')){
    if(entry.isIntersecting&&!slow.matches){film.muted=true;film.play().catch(()=>{})}else film.pause()
   }
  }),{threshold:.1})
@@ -30,7 +30,7 @@ function activateGallery(){
  let queued=false
  function paint(){
   queued=false
-  if(slow.matches)return
+  if(slow.matches||document.body.classList.contains('reel'))return
   const h=innerHeight
   const frame=items.map(e=>e.getBoundingClientRect())
   frame.forEach((r,i)=>{

@@ -21,7 +21,7 @@ function route(){
    document.title='atm.disign - студия сайтов и школа вайбкодинга'
    change(false)
    const prev=grid.querySelector('[href="#case-'+view.dataset.id+'"]')
-   prev.focus({preventScroll:true});prev.scrollIntoView({block:'center',behavior:'instant'})
+   if(document.body.classList.contains('reel'))window.restoreProject(prev);else prev.scrollIntoView({block:'center',behavior:'instant'});prev.focus({preventScroll:true})
    view.replaceChildren()
   }
   return
@@ -56,7 +56,10 @@ const appear=new IntersectionObserver(entries=>entries.forEach(({target,isInters
  if(!slow.matches)target.animate([{opacity:.15,transform:'translateY(40px)',clipPath:'inset(0 0 15% 0)'},{opacity:1,transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'})
 }),{threshold:.08})
 all('.bench,.lab,.offer h2,.workshop h2').forEach(el=>appear.observe(el))
-window.addEventListener('hashchange',route)
+window.addEventListener('hashchange',()=>{
+ if(document.startViewTransition&&!slow.matches&&(!view.hidden||location.hash.startsWith('#case-')))document.startViewTransition(route)
+ else route()
+})
 route()
 window.addEventListener('pageshow',()=>{
  if(location.hash==='#lesson') requestAnimationFrame(()=>document.querySelector('.workshop').scrollIntoView({behavior:'instant'}))

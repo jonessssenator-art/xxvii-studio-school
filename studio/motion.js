@@ -82,7 +82,8 @@ function draw(t){
  const refresh=dirty;last=t;dirty=false;px+=(x-px)*.065;py+=(y-py)*.065;phase=slow.matches?0:t*.00016
  screens.forEach((s,i)=>{if((refresh||s.visible)&&s.w){
  if(!finished)unfold=1-Math.pow(1-Math.min(1,Math.max(0,(t-start-540)/1220)),4)
- if(s.render)s.render(phase*2.2,i?1:unfold,i?0:Math.min(1,scrollY/innerHeight),px,py,school,school?+lines.value:108,school?amp.value/100:1,slow.matches)
+ if(!i&&scrollY>innerHeight*1.1&&!school)return
+ if(s.render)s.render(phase*2.2,i===2?(s.fold??1):i?1:unfold,i?0:Math.min(1,scrollY/innerHeight),px,py,school,school?+lines.value:42,school?amp.value/100:1,slow.matches)
  else if(s.g)wave(s,i)
  }})
 }
