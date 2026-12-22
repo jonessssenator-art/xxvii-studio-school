@@ -49,7 +49,7 @@
 .enrol{background:#12111c;color:white;font-size:5vw;letter-spacing:-.055em;padding:4vw var(--pad)}
 #format{overflow-wrap:anywhere}
 @media(max-width:760px){
-.school .contact:before{content:'Тарифы ↓'}
+.school .contact:before{content:'Тарифы'}
 #talk{font-size:9.2vw}
 .courseNav{font-size:clamp(12px,3.55vw,16px);padding-block:18px}
 #lesson [id]{scroll-margin-top:54px}
@@ -80,3 +80,7 @@
 .quick b{font-weight:550;color:var(--blue);white-space:nowrap}
 #plans h2{margin:30px 0 20px}
 }
+#talk{font-size:10vw;transition:color .4s}
+#talk:hover{color:#ff665f}.school #talk:hover{color:#a7beff}
+.open{border-bottom:1px solid;padding-block:.3em}
+.ink{justify-content:center;min-height:3.4em}

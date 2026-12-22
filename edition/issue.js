@@ -11,17 +11,17 @@ function story(p){
  const shot=(file,alt)=>`<div class="shot"><img src="${shots+file}.jpg" alt="${alt}"></div>`
  view.style.setProperty('--tone',p.color)
  view.style.setProperty('--next',next.color)
- view.innerHTML=`<div class="bar"><a href="#work-${p.id}">← Все работы</a><button data-brief="${p.id==='isu'?'Интернет-магазин':'Сайт'}">Обсудить проект ↗</button></div>
+ view.innerHTML=`<div class="bar"><a href="#work-${p.id}">Все работы</a><button data-brief="${p.id==='isu'?'Интернет-магазин':'Сайт'}">Обсудить проект</button></div>
  <div class="feature">${artwork(p.id)}<div class="folio"><i>0${i+1}</i><span>${p.name}</span></div><div class="legend">${p.type}</div></div>
  <div class="prose"><h2>${p.intro}</h2><p>${p.body}</p></div>
  ${shot(p.id,'Первый экран '+p.name)}
  <div class="prose"><h2>${p.title}</h2><p>${p.detail}</p></div>
  ${shot(p.id+'-details',p.title)}
  ${p.extra?'<div class="pair"><img src="'+shots+p.extra+'.jpg" alt="'+p.name+'"><p>'+p.note+'</p></div>':''}
- <div class="after"><button data-brief="${p.id==='isu'?'Интернет-магазин':'Сайт'}">Хочу похожий проект ↗</button>
- ${p.id==='isu'?'<a href="#product">Собрать обложку в школе ↗</a>':''}
- ${p.url?'<a target="_blank" rel="noopener" href="'+p.url+'">Открыть сайт ↗</a>':''}</div>
- <a class="next" href="#case-${next.id}">Следующий проект<strong>${next.name} <span>↗</span></strong></a>`
+ <div class="after"><button data-brief="${p.id==='isu'?'Интернет-магазин':'Сайт'}">Хочу похожий проект</button>
+ ${p.id==='isu'?'<a href="#product">Собрать обложку в школе</a>':''}
+ ${p.url?'<a target="_blank" rel="noopener" href="'+p.url+'">Открыть сайт</a>':''}</div>
+ <a class="next" href="#case-${next.id}">Следующий проект<strong>${next.name}</strong></a>`
  view.querySelectorAll('.shot img').forEach(image=>{
   const link=document.createElement('a')
   link.href=image.src;link.target='_blank';link.rel='noopener'

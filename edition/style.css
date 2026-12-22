@@ -48,7 +48,7 @@ footer{padding:3em var(--pad)}
 header{font-size:14px;top:2svh}
 .brand{font-size:18px}
 nav{position:static;transform:none;gap:1.45em}
-.contact{font-size:0}.contact:before{content:'Связаться ↗';font-size:13px}
+.contact{font-size:0}.contact:before{content:'Связаться';font-size:13px}
 .portrait img{object-position:61% 40%}
 .portrait img+img{object-position:52% 40%}
 h1{bottom:21svh;font-size:25vw}

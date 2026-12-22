@@ -24,9 +24,9 @@ function show(next,play=true){
  $('#school').setAttribute('aria-pressed',school);$('#studio').setAttribute('aria-pressed',!school)
  $('#work').hidden=school;$('#lesson').hidden=!school
  $('.base p').innerHTML=school?'Свой сайт с ИИ за 4 недели<br>Вайбкодинг с нуля':'Дизайн и разработка<br>сайтов и приложений'
- $('.down').innerHTML=(school?'О курсе':'Смотреть проекты')+' <span>↓</span>'
+ $('.down').innerHTML=(school?'О курсе':'Смотреть проекты')
  $('.down').href=school?'#lesson':'#work'
- $('.contact').textContent=school?'Тарифы ↓':'Обсудить проект ↗'
+ $('.contact').textContent=school?'Тарифы':'Обсудить проект'
  $('.contact').href=school?'#plans':'https://t.me/xxviiexe?text='+encodeURIComponent(school?'Привет! Хочу узнать об обучении в atm.disign.':'Привет! Хочу обсудить проект с atm.disign.')
  split(title,school?'atm.school':'atm.disign')
  fit()

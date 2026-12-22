@@ -16,7 +16,7 @@ function panel(p,i){
  return `<a class="spread" id="work-${p.id}" href="#case-${p.id}">
  <div class="frame">${artwork(p.id)}
  <div class="folio"><i>0${i+1}</i><span>${p.name}</span><small> / 04</small></div>
- <div class="legend"><span>${p.type}</span><span class="open">Открыть кейс <b>↗</b></span></div>
+ <div class="legend"><span>${p.type}</span><span class="open">Открыть кейс</span></div>
  </div></a>`
 }
 document.querySelector('.spreads').innerHTML=projects.map(panel).join('')
