@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>XXVII - студия сайтов и школа вайбкодинга</title><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="#home">XXVII<span>✳</span></a><nav><a href="#studio">Студия</a><a href="#school">Обучение</a></nav><a class="contact" href="https://t.me/xxviiexe">Написать в Telegram</a></header>
+<main id="home"><section class="hero"><h1><span>Делаем</span><span>сайты.</span><span>Учим коду.</span></h1><div class="knot" tabindex="0" role="img" aria-label="Объёмный узел. Вращайте мышью или клавишами влево и вправо"><canvas></canvas></div>
+<div class="under"><p>Студия веб-разработки и школа<br>вайбкодинга и программирования</p><div class="actions"><a class="btn" href="#studio">Заказать сайт</a><a class="btn alt" href="#school">Хочу учиться</a></div></div></section>
+<section id="studio"><div class="intro"><h2>Студия</h2><p>Проектируем и разрабатываем сайты для бизнеса. Продумываем, как посетитель выберет услугу, запишется или сделает заказ.</p></div>
+<a class="work" href="https://pound-4-padel.ru/" target="_blank" rel="noopener"><img src="club.jpg" width="1280" height="800" loading="lazy" alt="Главная страница падел-клуба POUND4PADEL"><span>Открыть сайт</span></a>
+<div class="intro case"><strong>POUND4PADEL</strong><p>Сайт падел-клуба в Махачкале. Игрок может посмотреть корты, выбрать тренировку и перейти к бронированию.</p></div>
+<form id="brief"><label for="project">Что хотите запустить?</label><div class="actions"><select id="project"><option>Лендинг</option><option>Сайт компании</option><option>Интернет-магазин</option><option>Веб-приложение</option><option>Нужна консультация</option></select><button class="btn alt">Обсудить в Telegram</button></div></form></section>
+<section id="school"><h2>Школа<br>вайбкодинга</h2><p class="lead">Соберите свой первый сайт с ИИ и разберитесь, как он работает. От запроса на обычном языке до кода, который вы сможете менять сами.</p>
+<div class="lesson"><div><h2>Попробуйте на этом сайте</h2><p>Выберите команду и посмотрите, какая строчка CSS меняет заголовок.</p></div><div><div class="switches"><button aria-pressed="true">Сделай синим</button><button aria-pressed="false">Сделай бордовым</button></div><code aria-live="polite">h2 { color: #173dda; }</code></div></div>
+<h3>Что будем делать</h3>
+<details open><summary>Составим задание для ИИ</summary><p>Выберем идею сайта, определим аудиторию и опишем первый экран. Сравним варианты и уточним запрос.</p></details>
+<details><summary>Разберём код по частям</summary><p>Найдём в HTML структуру страницы, в CSS изменим сетку и шрифты. На JavaScript добавим реакцию на нажатие кнопки.</p></details>
+<details><summary>Исправим ошибки и опубликуем</summary><p>Проверим вёрстку на телефоне, разберём ошибки в консоли и выложим проект на GitHub Pages.</p></details>
+<a class="btn" id="enroll" href="https://t.me/xxviiexe">Узнать цену и записаться</a></section></main>
+<footer><h2>Есть идея?</h2><a href="https://t.me/xxviiexe">@xxviiexe</a><a href="#home">Наверх</a></footer>
+<script defer src="object.js"></script><script>
+const chat=text=>'https://t.me/xxviiexe?text='+encodeURIComponent(text);
+document.querySelector('#brief').onsubmit=e=>{e.preventDefault();location.href=chat('Привет! Хочу обсудить проект со студией XXVII. Мой выбор - '+document.querySelector('#project').value+'. Подскажите стоимость и сроки.')};
+document.querySelector('#enroll').href=chat('Привет! Хочу записаться на обучение вайбкодингу. Сколько стоит обучение, как проходит и когда можно начать?');
+const buttons=document.querySelectorAll('.switches button');buttons.forEach((b,i)=>b.onclick=()=>{let color=['#173dda','#510f28'][i];document.querySelector('.lesson h2').style.color=color;document.querySelector('code').textContent='h2 { color: '+color+'; }';buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))})
+</script></html>
