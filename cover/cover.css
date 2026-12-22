@@ -1,0 +1,96 @@
+@font-face{font-family:Onest;src:url(../fonts/onest-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Onest;src:url(../fonts/onest-cyrillic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0400-052F}
+*{box-sizing:border-box}
+:root{--ink:#561322;--paper:#f6f2e9;--pad:3vw;--tilt:-14deg;--zoom:1;--dx:0px;--dy:0px}
+body{margin:0;color:var(--ink);background:var(--paper);font:500 clamp(15px,1.14vw,23px)/1.14 Onest,Arial,sans-serif;letter-spacing:-.03em}
+main{min-height:100svh;display:flex;flex-direction:column;overflow:clip}
+button,a{color:inherit;cursor:pointer;background:none;text-decoration:none;padding:0;border:0;font:inherit;letter-spacing:inherit}
+header,footer,.identity,nav,.info,.edit{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:0 var(--pad);min-height:clamp(72px,9svh,118px)}
+.identity{gap:14px;font-size:.92em;line-height:1.04}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:2.6em}
+nav button{position:relative;padding:14px 0}
+nav button:before{content:'';position:absolute;left:-.87em;top:calc(50% - .24em);background:currentColor;width:.5em;height:.5em;border-radius:100%;transition:transform .35s}
+nav button[aria-pressed=false]:before{transform:scale(0)}
+.contact{padding:6px 0;border-bottom:1px solid}
+h1,h2,p{margin:0}
+h1{font-size:23vw;letter-spacing:-.074em;font-weight:625;margin:0 0 2vw 1.9vw;line-height:.91;white-space:nowrap;position:relative;z-index:1;pointer-events:none}
+h1 span{display:inline-block}
+.photo{position:relative;flex:1;min-height:clamp(360px,30vw,90vh);background:#884944;color:var(--paper);isolation:auto}
+.mountains,.shading{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 46%;inset:0}
+.mountains{filter:saturate(.79);transition:object-position 1s}
+.shading{background:linear-gradient(0deg,#100612c7,transparent 58%),linear-gradient(90deg,#26061155,transparent 38%)}
+.mount{position:absolute;left:50%;bottom:4%;height:119%;transform:translate3d(calc(-50% + var(--dx)),var(--dy),0);z-index:2;pointer-events:none;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.pack,.pack img{height:100%;display:block}
+.pack{position:relative;transform:rotate(var(--tilt)) scale(var(--zoom));transition:transform .16s}
+.pack img{filter:drop-shadow(12px 26px 30px #1d09185e)}
+.info,.edit{position:absolute;inset:auto var(--pad) 8%;z-index:3;align-items:flex-end}
+.info small{font-size:.92em;letter-spacing:-.015em}
+h2{font-size:clamp(50px,5.7vw,138px);font-weight:520;letter-spacing:-.065em;line-height:1;margin:10px 0}
+.info a{display:flex;align-items:center;gap:15px}
+.info a span{display:grid;place-items:center;width:2em;height:2em;border:1px solid;border-radius:50%;font-size:1.6em;transition:background .3s,color .3s}
+.info a:hover span{background:var(--paper);color:var(--ink)}
+footer{min-height:clamp(56px,7.6svh,100px)}
+footer span{font-size:1.35em;margin-left:.45em;display:inline-block;transition:transform .35s}
+footer button:hover span{transform:translateX(6px)}
+sup{font-size:.64em;margin-left:4px}
+[hidden]{display:none}
+.edit{justify-content:flex-start;gap:2em}
+.edit label{width:min(17vw,260px)}
+.edit input{accent-color:var(--paper);display:block;width:100%;margin:12px 0 0}
+.edit output{float:right}
+.edit button{margin-left:auto;text-decoration:underline;text-underline-offset:5px}
+.bounds{position:absolute;inset:-1%;border:1.5px solid white;opacity:0}
+.bounds i{position:absolute;top:-5px;left:-5px;background:white;width:9px;height:9px}
+.bounds i:nth-child(even){left:auto;right:-5px}
+.bounds i:nth-child(n+3){top:auto;bottom:-5px}
+.learning .bounds{opacity:1}
+.learning .mount{bottom:22%;height:93%;transition:bottom .6s,height .6s}
+.learning .shading{background:linear-gradient(transparent 42%,#130513e0),repeating-linear-gradient(90deg,#fff5 0 1px,transparent 1px 10%),repeating-linear-gradient(#fff4 0 1px,transparent 1px 8vw)}
+.learning .edit{justify-content:space-between}
+.learning .edit button{margin:0}
+@media(min-aspect-ratio:2/1){.photo{min-height:30vw}}
+@media(max-width:760px){
+:root{--pad:5vw}
+header{min-height:70px;font-size:14px}
+.identity span{display:none}.identity svg{width:29px;height:29px}
+nav{position:static;transform:none;gap:1.65em;margin-left:.8em}
+.contact{font-size:0}.contact:before{content:'Связаться ↗';font-size:14px}
+h1{margin:2vw 0 8vw 3.8vw;font-size:22.2vw}
+.photo{min-height:430px}.mount{height:min(75%,91vw);bottom:auto;top:34%;transform:translate(-50%,-50%)}
+.info{bottom:5%;align-items:center}
+.info p{font-size:14px;max-width:23ch;line-height:1.24}
+.info h2{margin:6px 0}
+.info a{font-size:0}.info a span{font-size:24px}
+footer{font-size:14px}
+.learning .mount{height:min(62%,78vw);top:33%;bottom:auto}
+.edit{flex-wrap:wrap;gap:18px;bottom:4%}.edit label{width:45%}
+}
+@media(max-width:360px){footer,nav button{font-size:12px}.contact:before{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+h1{font-size:22.15vw;letter-spacing:-.057em;font-weight:595;line-height:.91;margin-bottom:2.55vw}
+.mount{height:min(113%,42vw);bottom:6%;transition:transform .55s cubic-bezier(.16,1,.3,1),height .6s,bottom .6s}
+.learning .mount{height:min(77%,35vw);bottom:28%}
+.photo{min-height:clamp(332px,22vw,540px)}
+.pack img{transform:translateZ(0)}
+@media(max-width:760px){
+h1{font-size:21.3vw;margin-bottom:6vw}
+.photo{min-height:407px}
+.mount{height:min(68%,88vw);top:34%}
+.learning .mount{height:min(49%,69vw);top:34%}
+.info a{min-width:48px}
+}
+@media(min-width:761px) and (max-width:1000px){
+.mount{height:min(105%,53vw);bottom:auto;top:45%;transform:translate(-50%,-50%)}
+.learning .mount{height:min(63%,47vw);top:40%}
+.info p{max-width:22ch}
+}
+@media(min-width:761px){
+.edit{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+.edit[hidden]{display:none}
+.edit label:last-of-type{justify-self:end}
+.edit button{position:absolute;right:0;bottom:72px}
+}
+body.adjusted .mount{height:min(88%,39vw);bottom:12%}
+@media(max-width:760px){body.adjusted .mount{height:min(52%,68vw);top:34%}}
+@media(min-width:761px) and (max-width:1000px){body.adjusted .mount{height:min(66%,42vw)}}
