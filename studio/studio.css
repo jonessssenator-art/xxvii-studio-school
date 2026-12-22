@@ -1,0 +1,54 @@
+@font-face{font-family:Onest;src:url(../fonts/onest-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(../fonts/onest-cyrillic-wght-normal.woff2);unicode-range:U+0400-052F;font-weight:100 900;font-display:swap}
+html{--pad:4.6vw;--ink:#08090d;--white:#f5f4ee;--hot:#ff6433}
+body{font:420 clamp(16px,1.15vw,22px)/1.45 Onest,Arial,sans-serif;letter-spacing:-.014em;font-synthesis:none}
+h1,h2,h3,strong{font-weight:550;letter-spacing:-.045em;line-height:1.04}
+header{font-weight:480;letter-spacing:-.018em}header .link,.bottom .link{border:none}
+nav{gap:36px}.hero{padding-block:26px 3.8vw;background:#06070b}
+.hero h1{font-size:20.55vw;letter-spacing:-.077em;font-weight:610;line-height:1.08;margin:-.05em 0 4vh -.045em}
+.hero canvas{mask-image:linear-gradient(transparent,black 16%,black 73%,transparent 99%)}
+.bottom p{font-size:clamp(23px,2.4vw,48px);font-weight:430;letter-spacing:-.035em;line-height:1.12}
+.cta{border-radius:100px;font-weight:560;padding:.98em 1.65em;letter-spacing:-.015em}
+.bottom .link{border:1px solid #ffffff65;padding:.92em 1.6em;border-radius:100px}
+.bottom .actions{gap:12px}
+.collection{background:#06070b;padding-top:5vw}.collection h2,.offer h2,.case h2,.workshop h2,footer h2,#course .case h2{font-size:clamp(44px,5.7vw,118px);line-height:1.03;letter-spacing:-.05em;font-weight:520;margin-bottom:3.4vw}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw 2vw}
+.legend{align-items:flex-start;flex-direction:column;gap:6px;margin-top:1.4vw}.legend h3{font-weight:550;letter-spacing:-.035em;font-size:clamp(25px,2.45vw,55px)}.legend p{font-size:clamp(16px,1.2vw,24px);color:#abacb3}
+.gudova strong,.padel strong{font-weight:780}.gudova strong{letter-spacing:-.05em;font-size:17cqw}.padel strong{letter-spacing:-.06em;font-size:17cqw}
+.scene{clip-path:inset(5% 0);transition:clip-path .85s cubic-bezier(.22,1,.36,1)}
+.peek{width:100%;height:100%;inset:0;box-shadow:none;background:#090a0fbb;display:grid;place-items:center;opacity:0;transform:none;transition:opacity .38s}
+.peek img{width:100%;height:100%;position:absolute;object-fit:contain;transform:scale(.94);transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.peek span{bottom:5%;border-radius:100px;font-weight:550}.poster{transition:filter .4s}
+@media(hover:hover) and (pointer:fine){.scene:hover .peek{transform:none;opacity:1;transition-delay:.18s}.scene:hover .peek img{transform:scale(1);transition-delay:.17s}.scene:hover .poster{filter:blur(8px) brightness(.42)}}
+.offer{background:#f1f0eb;color:#131419}.offer details{border-color:#17191c3b}.offer details p{color:#454647;max-width:49ch}.offer details .link,summary:after{color:#aa3513}
+summary{font-size:clamp(24px,2.6vw,50px);letter-spacing:-.03em}.offer h2{margin-bottom:4vw}
+footer{background:#0b0c11}footer h2{margin-bottom:0}footer .cta{margin-top:2vw}
+.sheet h1{font-size:10vw;line-height:1.1}.copy h2{font-weight:520;letter-spacing:-.036em}.copy p,.caption p,.workshop p{line-height:1.45;text-wrap:pretty}
+.workshop{background:#1b080e}.workshop p{margin:0 0 3vw}.bench{grid-template-columns:1.2fr 1fr}.editor{padding:3vw}.editor pre{font-size:clamp(13px,1.1vw,20px)}
+.experiment .jar{animation:drift 3.2s ease-in-out infinite alternate;animation-play-state:paused}.experiment.running .jar{animation-play-state:running}
+@media(max-width:850px){.projects{grid-template-columns:1fr;gap:38px}.legend{margin-top:16px;gap:5px}.legend p{font-size:15px}.hero{padding-top:17px}.editor{padding:16px 5vw 28px}.hero h1{font-size:20vw}.actions{gap:14px}.collection h2,.offer h2,.case h2,.workshop h2,footer h2,#course .case h2{margin-bottom:26px;font-size:clamp(36px,9vw,54px)}.workshop p{margin:0 0 24px}.offer h2{margin-bottom:32px}}
+@media(max-width:760px){html{--pad:5vw}.hero h1{font-size:33vw;line-height:.9;letter-spacing:-.07em;margin:0 0 4vh -.05em}.hero{min-height:max(610px,98svh);padding-bottom:32px}.bottom p{font-size:clamp(19px,5.38vw,32px);line-height:1.18}.bottom{gap:26px}.bottom .actions{justify-content:flex-start}.bottom .actions>*{padding:14px 19px;font-size:15px}.bottom .cta{flex:1}.editor pre{font-size:clamp(11px,3.55vw,16px)}.sheet h1{font-size:11.5vw}.caption strong{letter-spacing:-.035em}.collection{padding-top:38px}nav{gap:25px}footer .cta{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.scene{clip-path:none}.experiment .jar{animation:drift 5s ease-in-out infinite alternate!important;animation-play-state:paused!important}.experiment.running .jar{animation-play-state:running!important}}
+.hero h1{font-size:21.35vw;letter-spacing:-.054em;font-weight:555}
+.hero h1 b{animation:none}
+.opening{overflow:clip;height:113svh;min-height:700px;background:#06070b;position:relative}
+.opening .hero{position:sticky;top:0;height:100svh;min-height:620px;transform:none}
+.hero canvas{mask-image:linear-gradient(transparent,black 16%,black 78%,transparent 99%);transform:scale(calc(1 + var(--shift,0)*.32))}
+.hero h1{transform:translateY(calc(var(--shift,0)*-13vh)) scale(calc(1 - var(--shift,0)*.18));opacity:calc(1 - var(--shift,0)*1.65)}
+
+.signal{display:none;pointer-events:none}
+.intro:not(.ready) .signal{display:block;position:absolute;top:50svh;left:50%;z-index:5}
+.signal i,.signal b,.signal em{position:absolute;background:var(--hot);width:22px;height:22px;left:-11px;top:-11px;border-radius:50%}
+.signal i{animation:moveDot 1.65s cubic-bezier(.68,0,.2,1) both}
+.signal b,.signal em{background:#356aff;animation:pulse 1.2s cubic-bezier(.7,0,.15,1) both;z-index:-1}
+.signal em{animation-delay:80ms;background:#84c4ff}
+@keyframes pulse{0%{transform:scale(.1)}40%{transform:scale(1.7)}100%{transform:scale(64,.035);opacity:0}}
+@keyframes moveDot{0%{transform:scale(.1)}25%{transform:scale(1.35)}50%{transform:scale(.85)}71%{transform:translate(var(--targetX),var(--targetY)) scale(var(--dotScale));opacity:1}85%,100%{transform:translate(var(--targetX),var(--targetY)) scale(var(--dotScale));opacity:0}}
+.intro:not(.ready) .hero h1 b,.intro:not(.ready) header,.intro:not(.ready) .bottom{animation:arrive .85s .78s cubic-bezier(.16,1,.3,1) both}
+.intro:not(.ready) .hero h1 b:last-child{animation-delay:.9s}
+.intro:not(.ready) .bottom{animation-delay:1s}
+.intro:not(.ready) canvas{animation:appear .38s .53s both}
+@keyframes arrive{from{opacity:0;transform:translateY(25px);clip-path:inset(0 0 100%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){.hero h1{font-size:34vw;line-height:.96;letter-spacing:-.055em}.opening{height:110svh;min-height:700px}.opening .hero{min-height:580px}.hero .bottom{padding-bottom:env(safe-area-inset-bottom)}}
+@media(max-height:620px),(prefers-reduced-motion:reduce){.opening{height:auto;min-height:0}.opening .hero{position:relative;height:auto;min-height:max(510px,100svh)}}
