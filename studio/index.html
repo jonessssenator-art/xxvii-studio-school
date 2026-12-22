@@ -4,8 +4,8 @@
 <title>atm.disign - студия сайтов и школа вайбкодинга</title>
 <meta name="description" content="Разрабатываем сайты и веб-приложения для бизнеса. Учим создавать сайты с ИИ и самостоятельно менять код.">
 <link rel="preload" href="../fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="design.css?v=art2">
-<link rel="stylesheet" href="art.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="reel.css"></head><body>
-<main><div class="opening"><div class="signal" aria-hidden="true"><i></i><b></b><em></em></div>
+<link rel="stylesheet" href="art.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="reel.css"><link rel="stylesheet" href="orbit.css"></head><body>
+<main><div class="opening">
 <div class="hero" id="top">
 <canvas aria-hidden="true"></canvas>
 <header><a href="#top" aria-label="atm.disign"><svg class="mark" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="7"><path d="M4 35 19 5l15 30M23 35 38 5l15 30"/></svg></a>
@@ -29,11 +29,11 @@
     scale(<output id="sizeValue"></output>);
   animation-play-state: <output id="state">paused</output>;
 }</code></pre><div class="actions"><button id="play" aria-pressed="false" class="cta">Запустить</button><button class="link" id="restore">Сбросить</button></div></div></div><div class="lessonLinks"><a class="link" href="#case-isu">Смотреть кейс ISU</a><button class="link" data-inquiry>Узнать об обучении</button></div></div>
-<div class="case"><h2>Как устроена волна</h2>
-<div class="caption"><strong>Меняем параметры</strong><p>Это та же волна, что и на главной. Измените высоту и плотность линий. Смотрите, какие значения меняются в коде, и проверьте результат на первом экране.</p></div>
-<div class="lab"><canvas aria-label="Предпросмотр волны"></canvas><div class="controls">
-<label>Высота волны<input type="range" min="10" max="140" value="100" id="amp"></label>
-<label>Число линий<input type="range" min="8" max="150" value="108" id="lines"></label>
+<div class="case"><h2>Соберите свою спираль</h2>
+<div class="caption"><strong>Меняем параметры</strong><p>Измените радиус витков и плотность рёбер на поверхности. Вернитесь наверх и посмотрите, как ваша спираль работает на первом экране школы.</p></div>
+<div class="lab"><canvas aria-label="Предпросмотр спирали"></canvas><div class="controls">
+<label>Радиус витков<input type="range" min="10" max="140" value="100" id="amp"></label>
+<label>Плотность рёбер<input type="range" min="8" max="150" value="108" id="lines"></label>
 <pre><code>const amplitude = <output>1.00</output>;
 const lines = <output>108</output>;</code></pre>
 <div class="actions"><a href="#top" class="cta">Посмотреть на сайте</a><button class="link" id="reset">Сбросить</button></div></div></div>
@@ -51,4 +51,4 @@ const lines = <output>108</output>;</code></pre>
 <label>Пара слов о задаче<textarea maxlength="550" placeholder="Например, нужна запись на занятия в студию танцев"></textarea></label>
 <p>Откроется Telegram с черновиком сообщения. Вы сможете изменить его перед отправкой.</p>
 <button class="cta">Продолжить в Telegram</button></form></dialog>
-<script src="ribbon.js"></script><script src="motion.js?v=5"></script><script src="art.js?v=5"></script><script src="projects.js?v=5"></script><script src="reel.js"></script></body></html>
+<script src="ribbon.js"></script><script src="orbit.js"></script><script src="type.js"></script><script src="motion.js?v=6"></script><script src="art.js?v=5"></script><script src="projects.js?v=5"></script><script src="reel.js?v=6"></script></body></html>

@@ -1,5 +1,5 @@
 ;(()=>{
-const hero=$('.hero'),title=hero.querySelector('h1'),dot=title.querySelector('span')
+const hero=$('.hero'),title=hero.querySelector('h1')
 const cards=all('.piece'),footer=$('footer')
 const sections=all('.offer,.workshop,.case')
 const enabled=matchMedia('(min-height:621px) and (prefers-reduced-motion:no-preference)')
@@ -41,8 +41,10 @@ function measure(){
  document.body.classList.toggle('reel',enabled.matches)
  if(view.hidden===false){playback(false);return}
  title.style.transform='none'
- const r=dot.getBoundingClientRect(),t=title.getBoundingClientRect(),b=hero.getBoundingClientRect()
- h=b.height;w=b.width;cx=r.left+r.width/2;cy=r.top-b.top+r.height/2+parseFloat(getComputedStyle(dot).fontSize)*.29
+ const r=title.querySelector('span').getBoundingClientRect(),t=title.getBoundingClientRect(),b=hero.getBoundingClientRect()
+ h=b.height;w=b.width;cx=r.left+r.width/2;cy=r.top-b.top+r.height/2+parseFloat(getComputedStyle(title).fontSize)*.29
+ hero.querySelector('canvas').goalX=cx/w*2-1
+ hero.querySelector('canvas').goalY=1-cy/h*2
  title.style.setProperty('--pivot',(cx-t.left)+'px '+(cy-t.top+b.top)+'px')
  title.style.transform=''
  if(!enabled.matches){
@@ -50,6 +52,7 @@ function measure(){
    node.style.cssText='';node.removeAttribute('inert')
   }
   active=-1
+  $('#course').style.clipPath=''
   grid.style.cssText=''
   playback(false)
   return
@@ -65,13 +68,16 @@ function paint(){
  const ahead=sections.filter(s=>s.offsetHeight).map(s=>[s,s.getBoundingClientRect().top])
  const lead=ease(y/.87)
  hero.style.setProperty('--cue',1-ease(y/.22))
- if(school)hero.querySelector('canvas').style.transform='scale('+(1+lead*.6)+') rotate('+lead*24+'deg)'
- else hero.querySelector('canvas').style.transform=''
- title.style.transform='scale('+(1+lead*3.1)+')'
+
+ title.style.transform='scale('+(1+lead*2.35)+')'
  title.style.opacity=1-ease((y-.24)/.54)
  for(const el of [hero.querySelector('header'),$('.bottom')]){
   el.style.opacity=1-ease(y/.35)
   el.inert=y>.32
+ }
+ if(school){
+   const iris=ease(y/.92)
+   $('#course').style.clipPath=iris>=1?'none':'circle('+iris*Math.hypot(w,h)+'px at '+cx+'px 0)'
  }
  const idx=school||y>5.35?-1:Math.min(3,Math.floor(y-.53))
  if(idx!==active){

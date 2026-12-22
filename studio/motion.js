@@ -7,23 +7,13 @@ let start=performance.now(),finished=!intro,unfold=finished?1:0
 function finish(){finished=true;unfold=1;document.body.classList.add('ready')}
 if(intro){
  document.body.classList.add('intro')
- let dot=$('.hero h1 span')
- function locate(){
- const rect=dot.getBoundingClientRect()
- const em=parseFloat(getComputedStyle(dot).fontSize)
- const move=getComputedStyle(dot.parentElement).transform
- const offset=move==='none'?0:new DOMMatrix(move).m42
- document.body.style.setProperty('--dotScale',em*.15/22)
- document.body.style.setProperty('--targetX',rect.left+rect.width/2-innerWidth/2+'px')
- document.body.style.setProperty('--targetY',rect.top+rect.height/2+em*.29-offset-$('.hero').clientHeight/2+'px')
- }
- locate();document.fonts.ready.then(locate)
  for(const evt of ['wheel','touchstart','keydown','pointerdown'])addEventListener(evt,finish,{once:true,passive:true})
- setTimeout(finish,1950)
+ setTimeout(finish,1710)
 }else finish()
-const screens=all('canvas').map(c=>{
+setWordmark(false,intro)
+const screens=all('canvas').map((c,i)=>{
  let render
- try{render=ribbon(c)}catch(e){console.warn(e)}
+ try{render=i===2?ribbon(c):orbit(c,i===1)}catch(e){console.warn(e)}
  if(!render&&!c.getContext('2d')){
   const replacement=c.cloneNode(false);c.replaceWith(replacement);c=replacement
  }
@@ -36,6 +26,7 @@ const screens=all('canvas').map(c=>{
  return item
 })
 function change(next){
+ if(school!==next)setWordmark(next,!slow.matches&&!location.hash.startsWith('#lesson'))
  school=next;dirty=true
  document.body.classList.toggle('school',school)
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',school===Boolean(i)))
@@ -81,10 +72,11 @@ function draw(t){
  if((slow.matches&&!dirty)||t-last<15||!dirty&&!screens.some(s=>s.visible))return
  const refresh=dirty;last=t;dirty=false;px+=(x-px)*.065;py+=(y-py)*.065;phase=slow.matches?0:t*.00016
  screens.forEach((s,i)=>{if((refresh||s.visible)&&s.w){
- if(!finished)unfold=1-Math.pow(1-Math.min(1,Math.max(0,(t-start-540)/1220)),4)
- if(!i&&scrollY>innerHeight*1.1&&!school)return
- if(s.render)s.render(phase*2.2,i===2?(s.fold??1):i?1:unfold,i?0:Math.min(1,scrollY/innerHeight),px,py,school,school?+lines.value:42,school?amp.value/100:1,slow.matches)
- else if(s.g)wave(s,i)
+ if(!finished)unfold=1-Math.pow(1-Math.min(1,Math.max(0,(t-start-80)/1660)),4)
+ if(!i&&scrollY>innerHeight*1.1)return
+ if(s.render)s.render(phase*2.2,i===2?(s.fold??1):i?1:unfold,i?0:Math.min(1,scrollY/s.h),px,py,school,school?+lines.value:42,school?amp.value/100:1,slow.matches)
+ else if(s.g&&i===2)wave(s,i)
+ else if(s.g)flatOrbit(s,i,phase*2.2,school,px,py,amp.value/100,+lines.value)
  }})
 }
 requestAnimationFrame(draw)

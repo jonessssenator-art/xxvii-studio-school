@@ -1,0 +1,31 @@
+.hero canvas,.reel .hero canvas{mask-image:none;transform:none;z-index:-1}
+.hero,.reel .hero{background:#06070b}
+.school .hero{background:#170911}
+.hero h1,.reel .hero h1{font-size:min(19.2vw,37svh);font-weight:550;letter-spacing:-.071em;line-height:.86;margin:0 0 5svh -.055em;align-self:flex-start;overflow:visible}
+.school .hero h1{font-size:min(18vw,35svh);letter-spacing:-.065em}
+.hero h1 b,.intro:not(.ready) .hero h1 b{display:block;animation:none!important}
+.hero h1 i,.hero h1 em,.hero h1 span{display:inline-block;font-style:normal;vertical-align:baseline}
+.hero h1 i{transform-origin:20% 100%}
+.hero h1 em,.hero h1 span{clip-path:inset(-.12em -.09em -.014em -.075em)}
+.hero h1 b:last-child em,.hero h1 b:last-child span{clip-path:inset(-.1em -.08em -.226em -.08em)}
+.hero h1 span{color:#ff6433}
+.intro:not(.ready) .hero canvas{animation:appear .72s .1s both}
+.intro:not(.ready) .hero header{animation-delay:.06s}
+.intro:not(.ready) .bottom{animation-delay:.59s}
+.hero .mark{width:3.3vw}
+@media(max-aspect-ratio:104/100){
+.hero h1,.reel .hero h1{font-size:min(33.8vw,22svh);margin-top:auto;margin-bottom:6svh;line-height:.88}
+.school .hero h1{font-size:min(31vw,21svh)}
+}
+@media(max-width:760px) and (min-aspect-ratio:105/100){
+.hero h1,.reel .hero h1{font-size:18vw;margin:4vw 0}
+}
+.hero h1,.reel .hero h1{letter-spacing:-.056em;font-size:min(18.5vw,36svh)}
+.school .hero h1{letter-spacing:-.057em;font-size:min(16vw,32svh)}
+.school .hero header>a:first-child{display:flex;align-items:center;gap:12px}
+@media(min-width:761px){.school .hero header>a:first-child:after{content:'atm.disign';font-weight:550;font-size:1.35em;letter-spacing:-.055em}}
+@media(max-aspect-ratio:104/100){
+.hero h1,.reel .hero h1{font-size:min(34vw,21svh);margin-bottom:5.8svh}
+.school .hero h1{font-size:min(29vw,20svh)}
+}
+.hero .bottom .link{background:#090911c2}
