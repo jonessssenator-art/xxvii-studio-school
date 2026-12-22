@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>atm.disign - студия сайтов и школа вайбкодинга</title>
 <meta name="description" content="Разрабатываем сайты и веб-приложения для бизнеса. Учим создавать сайты с ИИ и самостоятельно менять код.">
-<link rel="stylesheet" href="design.css?v=cases1">
-</head><body>
+<link rel="stylesheet" href="design.css?v=art2">
+<link rel="stylesheet" href="art.css"></head><body>
 <main>
 <div class="hero" id="top">
 <canvas aria-hidden="true"></canvas>
@@ -12,7 +12,7 @@
 <nav aria-label="Направление"><button aria-pressed="true">Студия</button><button aria-pressed="false">Школа</button></nav>
 <a class="link" href="https://t.me/xxviiexe">Telegram</a></header>
 <h1 aria-label="atm.disign"><b>atm<span>.</span></b><b>disign</b></h1>
-<div class="bottom"><p>Проектируем и разрабатываем сайты<br>и веб-приложения для бизнеса.</p><div class="actions"><a class="link" href="#work">Смотреть работы</a><button class="cta" data-inquiry>Обсудить проект</button></div></div>
+<div class="bottom"><p>Проектируем и разрабатываем сайты<br>и веб-приложения для бизнеса.</p><div class="actions"><a class="link" href="#work">Смотреть кейсы</a><button class="cta" data-inquiry>Обсудить проект</button></div></div>
 </div>
 <section id="work">
 <div class="collection"><h2>Работы студии</h2><div class="projects"></div></div>
@@ -22,8 +22,14 @@
 <details><summary>Веб-приложение</summary><p>Разберём рабочий процесс, роли и данные. Начнём с интерактивного прототипа, чтобы проверить ключевые действия до разработки.</p><button class="link" data-inquiry>Обсудить приложение</button></details>
 </div></section>
 <section id="course" hidden>
-<div class="case"><h2>Вайбкодинг<br>на практике</h2>
-<div class="caption"><strong>Попробуйте первый урок</strong><p>Это та же волна, что и на главной. Измените высоту и плотность линий. Смотрите, какие значения меняются в коде, и проверьте результат на первом экране.</p></div>
+<div class="workshop"><h2>Оживите обложку ISU</h2><p>Попробуйте себя в роли разработчика. Поверните упаковку, измените её размер и запустите анимацию. В редакторе видно, как ваши действия меняют CSS.</p>
+<div class="bench"><div class="experiment"></div><div class="editor"><label>Наклон<input id="tilt" type="range" min="-45" max="45" value="-12"></label><label>Масштаб<input id="depth" type="range" min="65" max="125" value="100"></label><pre><code>.product {
+  transform:
+    rotate(<output id="angleValue"></output>)
+    scale(<output id="sizeValue"></output>);
+}</code></pre><div class="actions"><button id="play" aria-pressed="false" class="cta">Запустить</button><button class="link" id="restore">Сбросить</button></div></div></div><div class="lessonLinks"><a class="link" href="#case-isu">Смотреть кейс ISU</a><button class="link" data-inquiry>Узнать об обучении</button></div></div>
+<div class="case"><h2>Как устроена волна</h2>
+<div class="caption"><strong>Меняем параметры</strong><p>Это та же волна, что и на главной. Измените высоту и плотность линий. Смотрите, какие значения меняются в коде, и проверьте результат на первом экране.</p></div>
 <div class="lab"><canvas aria-label="Предпросмотр волны"></canvas><div class="controls">
 <label>Высота волны<input type="range" min="10" max="140" value="100" id="amp"></label>
 <label>Число линий<input type="range" min="8" max="150" value="108" id="lines"></label>
@@ -44,4 +50,4 @@ const lines = <output>108</output>;</code></pre>
 <label>Пара слов о задаче<textarea maxlength="550" placeholder="Например, нужна запись на занятия в студию танцев"></textarea></label>
 <p>Откроется Telegram с черновиком сообщения. Вы сможете изменить его перед отправкой.</p>
 <button class="cta">Продолжить в Telegram</button></form></dialog>
-<script src="motion.js?v=cases1"></script><script src="projects.js"></script></body></html>
+<script src="motion.js?v=art2"></script><script src="art.js"></script><script src="projects.js?v=art2"></script></body></html>

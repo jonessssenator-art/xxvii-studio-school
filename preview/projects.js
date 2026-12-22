@@ -5,7 +5,8 @@ const projects=[
  {id:'padel',name:'POUND4PADEL',type:'Сайт падел-клуба · Махачкала',color:'#0d234d',url:'https://pound-4-padel.ru/',intro:'У каждого игрока свой старт',body:'Кому-то нужен свободный корт на вечер, а кто-то впервые слышит о паделе. Для постоянных игроков вынесли бронирование в шапку. Новичкам предложили выбрать, как они хотят сыграть.',title:'Кто стоит за клубом',detail:'В разделе о команде можно открыть историю каждого из основателей клуба. Крупные портреты задают ритм, а подробности появляются по выбору посетителя.',extra:'../mobile',note:'На телефоне сразу под обложкой можно выбрать первую игру, занятие с тренером или матч с друзьями.'}
 ]
 const grid=document.querySelector('.projects')
-grid.innerHTML=projects.map(p=>`<a href="#case-${p.id}" class="piece"><div class="visual"><img src="cases/${p.id}.jpg" alt="" width="1440" height="900" loading="lazy"><span>Смотреть кейс</span></div><div class="legend"><h3>${p.name}</h3><p>${p.type}</p></div></a>`).join('')
+grid.innerHTML=projects.map(p=>`<a href="#case-${p.id}" class="piece" data-id="${p.id}"><div class="scene">${poster(p.id)}<div class="peek"><img src="cases/${p.id}.jpg" alt="" loading="lazy"><span>Смотреть кейс</span></div></div><div class="legend"><h3>${p.name}</h3><p>${p.type}</p></div></a>`).join('')
+activateGallery()
 const view=document.querySelector('#projectView')
 function route(){
  const i=projects.findIndex(p=>location.hash==='#case-'+p.id),p=projects[i]
@@ -14,6 +15,8 @@ function route(){
  document.querySelector('main').hidden=!!p
  document.querySelector('footer').hidden=!!p
  if(!p){
+  if(location.hash==='#lesson'){change(true);document.title='Урок ISU - atm.disign';view.replaceChildren();$('.workshop').scrollIntoView({behavior:'instant'});return}
+  if(active&&location.hash==='#school'){change(true);window.scrollTo({top:0,behavior:'instant'});return}
   if(active){
    document.title='atm.disign - студия сайтов и школа вайбкодинга'
    change(false)
@@ -34,8 +37,9 @@ function route(){
  <img src="cases/${p.id}-details.jpg" alt="${p.title}">
  <div class="copy"><h2>${p.title}</h2><p>${p.detail}</p></div>
  ${p.extra?`<figure class="${p.id}"><img src="cases/${p.extra}.jpg" alt=""><figcaption>${p.note}</figcaption></figure>`:''}
- <div class="end"><button class="cta similar">Обсудить похожий проект</button>${p.url?`<a class="link" href="${p.url}" target="_blank" rel="noopener">Открыть сайт</a>`:''}</div></div>
+ ${p.id==="isu"?`<a class="try" href="#lesson">Попробовать анимацию ISU в школе</a>`:""}<div class="end"><button class="cta similar">Обсудить похожий проект</button>${p.url?`<a class="link" href="${p.url}" target="_blank" rel="noopener">Открыть сайт</a>`:''}</div></div>
  <a class="next" style="background:${next.color}" href="#case-${next.id}">Следующий проект<strong>${next.name}</strong></a>`
+ if(!slow.matches){view.querySelector('.sheet').animate([{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.16,1,.3,1)'});view.querySelectorAll('.story img,.copy').forEach(el=>appear.observe(el))}
  view.querySelectorAll('.similar').forEach(button=>button.onclick=()=>{
   const select=document.querySelector('select')
   select.value=i===2?'Интернет-магазин':'Сайт компании'
@@ -46,5 +50,11 @@ function route(){
  window.scrollTo({top:0,behavior:'instant'})
  view.querySelector('h1').focus({preventScroll:true})
 }
+const appear=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+ if(!isIntersecting)return
+ appear.unobserve(target)
+ if(!slow.matches)target.animate([{opacity:.15,transform:'translateY(40px)',clipPath:'inset(0 0 15% 0)'},{opacity:1,transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'})
+}),{threshold:.08})
+all('.bench,.lab,.offer h2,.workshop h2').forEach(el=>appear.observe(el))
 window.addEventListener('hashchange',route)
 route()

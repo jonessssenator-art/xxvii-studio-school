@@ -18,7 +18,7 @@ function change(next){
  $('#work').hidden=school;$('#course').hidden=!school
  $('.bottom p').innerHTML=school?'Создавайте сайты с ИИ и учитесь<br>самостоятельно менять код.':'Проектируем и разрабатываем сайты<br>и веб-приложения для бизнеса.'
  $('.bottom .link').href=school?'#course':'#work'
- $('.bottom .link').textContent=school?'Пробный урок':'Смотреть работы'
+ $('.bottom .link').textContent=school?'Пробный урок':'Смотреть кейсы'
  $('.bottom .cta').textContent=school?'Хочу учиться':'Обсудить проект'
  $('footer h2').textContent=school?'Начнём учиться?':'Есть задача?'
  $('footer .cta').textContent=school?'Узнать цену и записаться':'Обсудить проект'
@@ -33,7 +33,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#course')change(true);if(
 $('.hero').onpointermove=e=>{if(!slow.matches){x=e.clientX/innerWidth;y=(e.clientY+scrollY)/$('.hero').offsetHeight}}
 $('.hero').onpointerleave=()=>x=y=.5
 const amp=$('#amp'),lines=$('#lines')
-function update(){dirty=true;$('output').value=(amp.value/100).toFixed(2);all('output')[1].value=lines.value}
+function update(){dirty=true;$('.lab output').value=(amp.value/100).toFixed(2);all('.lab output')[1].value=lines.value}
 amp.oninput=lines.oninput=update
 $('#reset').onclick=()=>{amp.value=100;lines.value=108;update()}
 function wave({g,w,h},lab){
@@ -74,12 +74,3 @@ $('form').onsubmit=e=>{
 all('a[href="#top"]').forEach(a=>a.onclick=e=>{
  e.preventDefault();history.replaceState(null,'',school?'#school':'#studio');window.scrollTo(0,0)
 })
-if(!slow.matches){
- const reveal=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){
-   entry.target.animate([{transform:'translateY(12%) scale(.97)',opacity:0},{transform:'none',opacity:1}],{duration:760,delay:entry.target.classList.contains('phone')?110:0,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})
-   reveal.unobserve(entry.target)
-  }
- },{threshold:.12})
- all('.piece').forEach(el=>reveal.observe(el))
-}
