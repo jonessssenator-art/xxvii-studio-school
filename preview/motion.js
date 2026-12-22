@@ -18,7 +18,7 @@ function change(next){
  $('#work').hidden=school;$('#course').hidden=!school
  $('.bottom p').innerHTML=school?'Создавайте сайты с ИИ и учитесь<br>самостоятельно менять код.':'Проектируем и разрабатываем сайты<br>и веб-приложения для бизнеса.'
  $('.bottom .link').href=school?'#course':'#work'
- $('.bottom .link').textContent=school?'Пробный урок':'Наш проект'
+ $('.bottom .link').textContent=school?'Пробный урок':'Смотреть работы'
  $('.bottom .cta').textContent=school?'Хочу учиться':'Обсудить проект'
  $('footer h2').textContent=school?'Начнём учиться?':'Есть задача?'
  $('footer .cta').textContent=school?'Узнать цену и записаться':'Обсудить проект'
@@ -62,6 +62,7 @@ requestAnimationFrame(draw)
 const dialog=$('dialog')
 all('[data-inquiry]').forEach(b=>b.onclick=()=>{
  if(school){location.href=chat('Привет! Хочу записаться на обучение вайбкодингу в atm.disign. Подскажите стоимость, формат и дату старта.');return}
+ if($('textarea').value===$('textarea').dataset.auto)$('textarea').value=''
  $('select').value=b.closest('details')?.querySelector('summary').textContent||'Помогите выбрать'
  dialog.showModal()
 })
@@ -80,5 +81,5 @@ if(!slow.matches){
    reveal.unobserve(entry.target)
   }
  },{threshold:.12})
- all('.stage img').forEach(el=>reveal.observe(el))
+ all('.piece').forEach(el=>reveal.observe(el))
 }
