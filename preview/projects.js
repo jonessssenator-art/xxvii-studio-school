@@ -58,3 +58,6 @@ const appear=new IntersectionObserver(entries=>entries.forEach(({target,isInters
 all('.bench,.lab,.offer h2,.workshop h2').forEach(el=>appear.observe(el))
 window.addEventListener('hashchange',route)
 route()
+window.addEventListener('pageshow',()=>{
+ if(location.hash==='#lesson') requestAnimationFrame(()=>document.querySelector('.workshop').scrollIntoView({behavior:'instant'}))
+})
