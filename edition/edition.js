@@ -19,7 +19,7 @@ function run(el,explicit=false){
  })
 }
 function show(next,play=true){
- school=next
+ school=next;$('#hint').textContent=school?'Узнать стоимость обучения':'Обсудить проект'
  document.body.classList.toggle('school',school)
  $('#school').setAttribute('aria-pressed',school);$('#studio').setAttribute('aria-pressed',!school)
  $('#work').hidden=school;$('#lesson').hidden=!school
@@ -49,7 +49,7 @@ $('#gap').oninput=$('#duration').oninput=update
 $('#gap').onchange=$('#duration').onchange=()=>run(sample,true)
 $('#play').onclick=()=>run(sample,true)
 update();split(sample,'disign')
-const initial=()=>show(['#school','#lesson'].includes(location.hash))
+const initial=()=>show(['#school','#lesson','#product','#letters','#program','#shape'].includes(location.hash))
 initial()
 if(location.hash==='#lesson')$('#lesson').scrollIntoView({behavior:'instant'})
 addEventListener('hashchange',()=>{if(location.hash==='#studio'||location.hash==='#school')initial()})
@@ -63,7 +63,7 @@ if(motion.matches){
   else e.target.animate([{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:720,easing:'cubic-bezier(.2,.8,.2,1)'})
   observer.unobserve(e.target)
  }))
- document.querySelectorAll('.list a,#sample').forEach(el=>observer.observe(el))
+ document.querySelectorAll('.rubric h2,.services .statement,.chapter h2,#sample').forEach(el=>observer.observe(el))
 }
 topPanel.onpointermove=e=>{
  if(!motion.matches||e.pointerType!=='mouse')return

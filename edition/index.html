@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>atm.disign | Студия и школа</title>
 <link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-</head><body>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="issue.css"></head><body>
 <main>
 <section id="top">
 <div class="portrait"><img src="studio.jpg" fetchpriority="high" alt=""><img src="school.jpg" alt=""></div>
@@ -13,17 +13,22 @@
 <h1>atm.disign</h1>
 <div class="base"><p>Дизайн и разработка<br>сайтов и приложений</p><a class="down" href="#work">Смотреть проекты <span>↓</span></a></div>
 </section>
-<section id="work" class="page">
-<h2>Избранные проекты</h2>
-<div class="list">
-<a href="../studio/#case-frezer"><small>01</small><strong>Фрезер</strong><img src="../studio/art/0.jpg" alt=""><span>Площадка для мероприятий</span></a>
-<a href="../studio/#case-gudova"><small>02</small><strong>Gudova Group</strong><img src="../studio/art/13.webp" alt=""><span>Строительная компания</span></a>
-<a href="../studio/#case-isu"><small>03</small><strong>ISU Sport</strong><img src="../studio/art/2.webp" alt=""><span>Спортивное питание</span></a>
-<a href="../studio/#case-padel"><small>04</small><strong>Pound4Padel</strong><img src="../studio/art/6.png" alt=""><span>Падел-клуб</span></a>
-</div>
-<button id="switch">Изучить анимацию обложки ↗</button>
+<section id="work">
+<div class="rubric"><span>Избранные проекты</span><h2 class="ed">Selected <i>work</i></h2></div>
+<div class="index"></div><div class="spreads"></div>
+
+<section class="services page">
+<h2 class="ed">Studio</h2>
+<p class="statement">Проектируем и разрабатываем сайты, магазины и веб-приложения. Начинаем с задачи посетителя и доводим проект до запуска.</p>
+<details open><summary>Сайты и лендинги</summary><p>Разберём, как клиент выбирает услугу. Соберём структуру, напишем тексты, сделаем дизайн, подключим формы и проверим сайт на телефоне.</p><button data-brief="Сайт">Обсудить сайт ↗</button></details>
+<details><summary>Интернет-магазины</summary><p>Спроектируем путь от каталога до заказа. Настроим подбор товаров, карточки, корзину и передачу заказов команде.</p><button data-brief="Интернет-магазин">Обсудить магазин ↗</button></details>
+<details><summary>Веб-приложения</summary><p>Разберём рабочий процесс, роли и данные. На интерактивном прототипе проверим ключевые действия до начала разработки.</p><button data-brief="Веб-приложение">Обсудить приложение ↗</button></details>
 </section>
-<section id="lesson" class="page" hidden>
+<button class="bridge" id="switch"><span>Как сделана обложка?</span><strong class="ed">atm.<i>school</i></strong><span>Попробовать урок ↗</span></button>
+</section>
+<section id="lesson" hidden>
+<div class="rubric"><span>Три пробных урока</span><h2 class="ed">Open <i>class</i></h2></div>
+<div class="chapter page" id="letters">
 <h2>Урок 01 / Анимация букв</h2>
 <p>У каждой буквы свой номер index, начиная с нуля. Пауза умножается на этот номер. Попробуй поставить паузу на ноль, затем увеличь её и сравни ритм.</p>
 <div id="sample" aria-label="disign">disign</div>
@@ -33,8 +38,44 @@
 <button id="play">Повторить ↻</button>
 </div>
 <pre></pre>
-<div class="more"><button id="apply">Применить к обложке ↑</button><a href="../studio/#lesson">Следующий урок ↗</a></div>
+<div class="more"><button id="apply">Применить к обложке ↑</button><a href="#product">Следующий урок ↓</a></div>
+</div>
+<div class="chapter page" id="product">
+<h2>Урок 02 / Предмет в кадре</h2>
+<p>Собери обложку ISU. Наклони упаковку вдоль горного склона и подбери масштаб, при котором ещё читается логотип.</p>
+<div class="labscene"></div>
+<div class="controls">
+<label>Наклон <output id="angle"></output><input type="range" min="-40" max="40" value="-14" id="tilt"></label>
+<label>Масштаб <output id="size"></output><input type="range" min="60" max="125" value="100" id="zoom"></label>
+<button id="reset">Сбросить ↻</button>
+</div><pre></pre>
+<div class="more"><a href="#case-isu">Кейс ISU ↗</a><a href="#shape">Следующий урок ↓</a></div>
+</div>
+<div class="chapter page" id="shape">
+<h2>Урок 03 / Геометрия в коде</h2>
+<p>Измени радиус витков спирали и плотность рёбер. Попробуй сделать гладкое кольцо, затем верни объём, увеличив радиус.</p>
+<canvas aria-label="Объёмная спираль"></canvas>
+<div class="controls"><label>Радиус витков <output id="radius"></output><input type="range" id="amp" min="0" max="130" value="100"></label>
+<label>Плотность рёбер <output id="count"></output><input type="range" id="lines" min="0" max="150" value="108"></label>
+<button id="restore">Сбросить ↻</button></div><pre></pre>
+<div class="more"><a href="#letters">К первому уроку ↑</a><a href="#program">Программа ↓</a></div>
+</div>
+<div id="program" class="services page">
+<h2 class="ed">Course</h2>
+<p class="statement">От идеи до своего сайта. Научишься ставить задачи ИИ, читать код и самостоятельно менять результат.</p>
+<details open><summary>Идея и запрос для ИИ</summary><p>Выберешь проект и его аудиторию. Опишешь задачу, соберёшь первый прототип и научишься менять его по частям.</p></details>
+<details><summary>Вёрстка и типографика</summary><p>Разберёшь структуру HTML и стили CSS, настроишь шрифты, отступы и сетку для компьютера и телефона.</p></details>
+<details><summary>Движение и код</summary><p>Свяжешь анимацию с действиями посетителя. Научишься находить ошибки в JavaScript и проверять исправления ИИ.</p></details>
+<details><summary>Публикация</summary><p>Сохранишь проект в GitHub, опубликуешь сайт на GitHub Pages и проверишь его на другом устройстве.</p></details>
+</div>
+<button class="bridge" id="backStudio"><span>Работы студии</span><strong class="ed">atm.<i>disign</i></strong><span>Перейти в студию ↗</span></button>
 </section>
 </main>
-<footer><a href="https://t.me/xxviiexe">Написать в Telegram ↗</a><a href="#top">Наверх ↑</a></footer>
-<script src="edition.js"></script></body></html>
+<article id="project" hidden></article>
+<footer><button id="talk" class="ed">Let’s <i>talk</i> ↗</button>
+<div class="closing"><a href="https://t.me/xxviiexe">@xxviiexe ↗</a><span id="hint">Обсудить проект</span><a id="up" href="#top">Наверх ↑</a></div></footer>
+<dialog aria-labelledby="briefTitle"><form><div class="bar"><h2 id="briefTitle">Обсудить проект</h2><button type="button" id="close" aria-label="Закрыть">×</button></div>
+<label>Что нужно сделать?<select><option>Сайт</option><option>Интернет-магазин</option><option>Веб-приложение</option><option>Помогите выбрать</option></select></label>
+<label>Расскажи о задаче<textarea rows="4" maxlength="550" placeholder="Например, хочу запустить коллекцию одежды"></textarea></label>
+<p>Откроется черновик в Telegram. Проверь текст перед отправкой.</p><button type="submit">Продолжить в Telegram ↗</button></form></dialog>
+<script src="../studio/orbit.js"></script><script src="stories.js"></script><script src="edition.js?v=2"></script><script src="issue.js"></script></body></html>
