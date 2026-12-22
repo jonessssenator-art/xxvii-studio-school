@@ -1,0 +1,88 @@
+@font-face{font-family:Bodoni;src:url(display.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Onest;src:url(../fonts/onest-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(../fonts/onest-cyrillic-wght-normal.woff2);unicode-range:U+0400-052F;font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--pad:3.3vw;--paper:#fffaf0;--ink:#110b0b;--ease:cubic-bezier(.22,.75,.2,1);scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:460 clamp(16px,1.25vw,24px)/1.16 Onest,Arial,sans-serif;letter-spacing:-.03em}
+h1,h2,p{margin:0}
+a,button{font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;color:inherit;padding:0;cursor:pointer}
+#top{height:100svh;min-height:510px;overflow:hidden;isolation:isolate;position:relative;background:#18080b}
+.portrait,.portrait img,.portrait:after{position:absolute;inset:0;width:100%;height:100%}
+.portrait{z-index:-1;overflow:hidden;transform:scale(calc(1 - var(--shift,0)*.09));border-radius:calc(var(--shift,0)*4vw)}
+.portrait img{object-fit:cover;object-position:50% 35%;transform:translate(var(--x,0px),var(--y,0px)) scale(calc(1.04 + var(--shift,0)*.19));transition:transform 1s var(--ease)}
+.portrait img+img{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.75,0,.14,1),transform 1s var(--ease)}
+.school .portrait img+img{clip-path:inset(0)}
+.portrait:after{content:'';background:linear-gradient(#13030454,transparent 19%,transparent 49%,#08060765 77%,#050303bb)}
+header,.base,footer,nav,.more,.controls{display:flex;align-items:center;justify-content:space-between}
+header,.base{position:absolute;left:var(--pad);right:var(--pad)}
+header{top:3.4svh;z-index:3;font-size:clamp(15px,1.12vw,24px)}
+.brand{font-size:1.55em;font-weight:650;letter-spacing:-.07em}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:2.6em}
+nav button{position:relative;padding:.8em 0;transition:opacity .3s}
+nav button:before{content:'';width:.42em;height:.42em;position:absolute;left:-.87em;top:calc(50% - .21em);background:currentColor;border-radius:50%;transition:transform .35s var(--ease)}
+nav button[aria-pressed=false]:before{transform:scale(0)}
+nav button[aria-pressed=false]{opacity:.75}
+.contact,.down,.more>*{padding:.32em 0;position:relative}
+.contact:after,.down:after,.more>*:after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transition:transform .5s;transform-origin:left}
+.contact:hover:after,.down:hover:after,.more>*:hover:after{transform:scaleX(.2)}
+h1,#sample{font-family:Bodoni,'Times New Roman',serif;font-weight:450;font-variation-settings:'opsz' 90;letter-spacing:-.078em;white-space:nowrap;line-height:1.1}
+h1{position:absolute;font-size:21vw;bottom:14svh;left:50%;transform:translate(-50%,calc(var(--shift,0)*-10vh)) scaleX(var(--fit,1));pointer-events:none;opacity:calc(1 - var(--shift,0)*1.5)}
+.glyph{display:inline-block;transform-origin:50% 100%}
+.base{bottom:4.7svh;align-items:flex-end;font-size:clamp(18px,1.55vw,32px);opacity:calc(1 - var(--shift,0)*2)}
+.down{font-size:.86em}
+.down span{margin-left:1.4em;display:inline-block}
+.page{padding:7vw var(--pad);background:var(--paper);color:var(--ink)}
+h2{font-size:clamp(22px,2.4vw,48px);font-weight:480;letter-spacing:-.042em;margin-bottom:3vw}
+.list a{display:grid;grid-template-columns:6% 1fr 16% 25% 5%;align-items:center;border-top:1px solid #16050542;padding:1.8vw 0;transition:color .4s}
+.list a:after{content:'↗';font-size:2.2vw;justify-self:end}
+.list small{align-self:start;margin-top:1em;font-variant-numeric:tabular-nums}
+.list strong{font-size:5.2vw;letter-spacing:-.06em;font-weight:490;transition:transform .6s var(--ease)}
+.list img{width:85%;height:6vw;object-fit:cover;transition:transform .6s var(--ease);background:#173cee}
+.list a:last-child img{object-fit:contain}
+.list a:hover strong{transform:translateX(2vw)}
+.list a:hover{color:#ae0615}
+.list a:hover img{transform:rotate(-7deg) scale(1.45)}
+#switch{margin-top:5vw;border-bottom:1px solid;padding-bottom:.3em}
+#lesson{background:#071684;color:white}
+#lesson p{max-width:48ch;line-height:1.4}
+#sample{font-size:min(21vw,37svh);text-align:center;overflow:hidden;padding:.23em 0 .4em}
+.controls{gap:4vw}
+.controls label{width:34%}
+output{float:right;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:1em 0;accent-color:white}
+#play{background:white;color:#121328;padding:1em 1.5em}
+pre{margin:2em 0;line-height:1.6;font-size:.92em;white-space:pre-wrap}
+footer{padding:3em var(--pad)}
+@media(max-width:760px){
+:root{--pad:5vw}
+header{font-size:14px;top:2svh}
+.brand{font-size:18px}
+nav{position:static;transform:none;gap:1.45em}
+.contact{font-size:0}.contact:before{content:'Связаться ↗';font-size:13px}
+.portrait img{object-position:61% 40%}
+.portrait img+img{object-position:52% 40%}
+h1{bottom:21svh;font-size:25vw}
+.base{font-size:16px;bottom:5svh}
+.down{font-size:14px}.down span{margin-left:.3em}
+.page{padding-block:58px}
+h2{margin-bottom:28px}
+.list a{grid-template-columns:8% 1fr 21% 7%;padding:20px 0}
+.list a:after{font-size:20px;grid-area:1/4/3/5}
+.list small{font-size:11px;margin-top:.4em}
+.list strong{font-size:6.4vw}.list span{font-size:12px;grid-column:2}
+.list img{height:13vw;grid-area:1/3/3/4}
+#switch{margin-top:40px}
+.controls{display:grid;gap:20px}
+.controls label{width:100%}
+.more,footer{font-size:14px}
+#sample{font-size:28vw}
+}
+@media(max-width:370px){header,.contact:before{font-size:12px}.brand{font-size:16px}.base,.more,footer{font-size:13px}.down{font-size:12px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+h1,#sample{letter-spacing:-.043em}
+h1{left:49.55%}
+.controls{grid-template-columns:1fr}
+#sample{letter-spacing:-.052em}
+@media(max-width:760px){.portrait img:first-child{object-position:72% 40%}.controls{gap:12px}.controls label{display:block;width:100%}.more{gap:1em}.more>*{text-align:left}pre{font-size:13px}}
+@media(max-width:380px){.base{gap:12px}.base p{max-width:48%}.more{font-size:12px}.down{white-space:nowrap}}
+@media(min-aspect-ratio:2/1){h1{font-size:34svh}.portrait img{object-position:50% 27%}}

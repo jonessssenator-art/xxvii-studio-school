@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>atm.disign | Студия и школа</title>
+<link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+<section id="top">
+<div class="portrait"><img src="studio.jpg" fetchpriority="high" alt=""><img src="school.jpg" alt=""></div>
+<header><a href="#top" class="brand">atm.disign</a><nav><button id="studio" aria-pressed="true">Студия</button><button id="school" aria-pressed="false">Школа</button></nav>
+<a class="contact" href="https://t.me/xxviiexe">Обсудить проект ↗</a></header>
+<h1>atm.disign</h1>
+<div class="base"><p>Дизайн и разработка<br>сайтов и приложений</p><a class="down" href="#work">Смотреть проекты <span>↓</span></a></div>
+</section>
+<section id="work" class="page">
+<h2>Избранные проекты</h2>
+<div class="list">
+<a href="../studio/#case-frezer"><small>01</small><strong>Фрезер</strong><img src="../studio/art/0.jpg" alt=""><span>Площадка для мероприятий</span></a>
+<a href="../studio/#case-gudova"><small>02</small><strong>Gudova Group</strong><img src="../studio/art/13.webp" alt=""><span>Строительная компания</span></a>
+<a href="../studio/#case-isu"><small>03</small><strong>ISU Sport</strong><img src="../studio/art/2.webp" alt=""><span>Спортивное питание</span></a>
+<a href="../studio/#case-padel"><small>04</small><strong>Pound4Padel</strong><img src="../studio/art/6.png" alt=""><span>Падел-клуб</span></a>
+</div>
+<button id="switch">Изучить анимацию обложки ↗</button>
+</section>
+<section id="lesson" class="page" hidden>
+<h2>Урок 01 / Анимация букв</h2>
+<p>У каждой буквы свой номер index, начиная с нуля. Пауза умножается на этот номер. Попробуй поставить паузу на ноль, затем увеличь её и сравни ритм.</p>
+<div id="sample" aria-label="disign">disign</div>
+<div class="controls">
+<label>Длительность <output id="time"></output><input type="range" min="300" max="1700" value="900" step="50" id="duration"></label>
+<label>Пауза <output id="delay"></output><input type="range" min="0" max="150" value="55" step="5" id="gap"></label>
+<button id="play">Повторить ↻</button>
+</div>
+<pre></pre>
+<div class="more"><button id="apply">Применить к обложке ↑</button><a href="../studio/#lesson">Следующий урок ↗</a></div>
+</section>
+</main>
+<footer><a href="https://t.me/xxviiexe">Написать в Telegram ↗</a><a href="#top">Наверх ↑</a></footer>
+<script src="edition.js"></script></body></html>
